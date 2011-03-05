@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>557</width>
-    <height>437</height>
+    <width>571</width>
+    <height>469</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -19,12 +19,12 @@
      <rect>
       <x>0</x>
       <y>0</y>
-      <width>551</width>
-      <height>391</height>
+      <width>571</width>
+      <height>421</height>
      </rect>
     </property>
     <layout class="QGridLayout" name="ToolGrid">
-     <item row="2" column="0" colspan="2">
+     <item row="2" column="0">
       <widget class="QTextEdit" name="OutputSink">
        <property name="readOnly">
         <bool>true</bool>
@@ -44,7 +44,7 @@
      <item row="1" column="0">
       <widget class="QTabWidget" name="ToolTabs">
        <property name="currentIndex">
-        <number>5</number>
+        <number>0</number>
        </property>
        <widget class="QWidget" name="tab_2">
         <attribute name="title">
@@ -76,6 +76,11 @@
          <string>GPRS</string>
         </attribute>
        </widget>
+       <widget class="QWidget" name="tab_7">
+        <attribute name="title">
+         <string>Voice Calls</string>
+        </attribute>
+       </widget>
       </widget>
      </item>
     </layout>
@@ -86,7 +91,7 @@
     <rect>
      <x>0</x>
      <y>0</y>
-     <width>557</width>
+     <width>571</width>
      <height>21</height>
     </rect>
    </property>
