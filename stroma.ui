@@ -50,6 +50,58 @@
         <attribute name="title">
          <string>Baseband State</string>
         </attribute>
+        <widget class="QWidget" name="formLayoutWidget">
+         <property name="geometry">
+          <rect>
+           <x>10</x>
+           <y>10</y>
+           <width>131</width>
+           <height>141</height>
+          </rect>
+         </property>
+         <layout class="QFormLayout" name="BBSection1">
+          <item row="0" column="0">
+           <widget class="QLabel" name="BBVendorLabel">
+            <property name="text">
+             <string>Vendor:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLabel" name="BBVendorInfo">
+            <property name="text">
+             <string>Unknown</string>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="BBModelLabel">
+            <property name="text">
+             <string>Model: </string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QLabel" name="BBModelInfo">
+            <property name="text">
+             <string>Unknown</string>
+            </property>
+            <property name="scaledContents">
+             <bool>true</bool>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
        </widget>
        <widget class="QWidget" name="tab">
         <attribute name="title">
