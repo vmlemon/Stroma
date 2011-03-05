@@ -24,20 +24,6 @@
      </rect>
     </property>
     <layout class="QGridLayout" name="ToolGrid">
-     <item row="1" column="0">
-      <widget class="QTabWidget" name="ToolTabs">
-       <widget class="QWidget" name="tab">
-        <attribute name="title">
-         <string>Tab 1</string>
-        </attribute>
-       </widget>
-       <widget class="QWidget" name="tab_2">
-        <attribute name="title">
-         <string>Tab 2</string>
-        </attribute>
-       </widget>
-      </widget>
-     </item>
      <item row="2" column="0" colspan="2">
       <widget class="QTextEdit" name="OutputSink">
        <property name="readOnly">
@@ -53,6 +39,20 @@
        <property name="text">
         <string>PushButton</string>
        </property>
+      </widget>
+     </item>
+     <item row="1" column="0">
+      <widget class="QTabWidget" name="ToolTabs">
+       <widget class="QWidget" name="tab">
+        <attribute name="title">
+         <string>Tab 1</string>
+        </attribute>
+       </widget>
+       <widget class="QWidget" name="tab_2">
+        <attribute name="title">
+         <string>Tab 2</string>
+        </attribute>
+       </widget>
       </widget>
      </item>
     </layout>

@@ -6,6 +6,8 @@ Stroma::Stroma(QWidget *parent) :
     ui(new Ui::Stroma)
 {
     ui->setupUi(this);
+
+    ui->OutputSink->append("Stroma has started...");
 }
 
 Stroma::~Stroma()
