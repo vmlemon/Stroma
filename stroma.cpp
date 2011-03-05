@@ -8,6 +8,8 @@ Stroma::Stroma(QWidget *parent) :
     ui->setupUi(this);
 
     ui->OutputSink->append("Stroma has started...");
+
+    ui->DeviceList->addItem("No devices found");
 }
 
 Stroma::~Stroma()
