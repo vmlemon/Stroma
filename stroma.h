@@ -27,10 +27,12 @@ private slots:
 
     void on_OFStopButton_clicked();
 
+    void appendText();
+
 private:
     Ui::Stroma *ui;
     QString iOFonoDaemonPath;
-    QProcess iOFonoProcess;
+    QProcess *iOFonoProcess;
 };
 
 #endif // STROMA_H

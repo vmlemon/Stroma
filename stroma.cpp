@@ -12,6 +12,12 @@ Stroma::Stroma(QWidget *parent) :
     ui->OutputSink->append("Stroma has started...");
 
     ui->DeviceList->addItem("No devices found");
+
+    iOFonoProcess = new QProcess(this);
+
+    connect(iOFonoProcess, SIGNAL(readyReadStandardError()), this, SLOT (appendText()));
+    connect(iOFonoProcess, SIGNAL(readyReadStandardOutput()), this, SLOT(appendText()));
+
 }
 
 Stroma::~Stroma()
@@ -21,13 +27,8 @@ Stroma::~Stroma()
 }
 
 void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
-    iOFonoProcess.setProcessChannelMode(QProcess::MergedChannels);
-    iOFonoProcess.startDetached(aExecutablePath + " " + aArguments);
-
-    QString processData(iOFonoProcess.readAll());
-    ui->OutputSink->append(processData);
-    qApp->processEvents();
-
+    iOFonoProcess->setProcessChannelMode(QProcess::ForwardedChannels);
+    iOFonoProcess->startDetached(aExecutablePath + " " + aArguments);
 }
 
 void Stroma::StopOFInstance() {
@@ -57,4 +58,8 @@ void Stroma::on_OFStopButton_clicked()
 {
     ui->OutputSink->append("Attempting to stop the running ofonod instance...");
     StopOFInstance();
+}
+
+void Stroma::appendText() {
+    ui->OutputSink->append(iOFonoProcess->readAll());
 }
