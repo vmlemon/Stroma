@@ -20,6 +20,7 @@ Stroma::~Stroma()
 }
 
 void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
+    iOFonoProcess->setProcessChannelMode(QProcess::MergedChannels);
     iOFonoProcess->start(aExecutablePath + " " + aArguments);
 
 }
