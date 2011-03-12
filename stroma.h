@@ -2,6 +2,8 @@
 #define STROMA_H
 
 #include <QMainWindow>
+#include <QFileDialog>
+#include <QString>
 
 namespace Ui {
     class Stroma;
@@ -15,8 +17,12 @@ public:
     explicit Stroma(QWidget *parent = 0);
     ~Stroma();
 
+private slots:
+    void on_OFBrowse_clicked();
+
 private:
     Ui::Stroma *ui;
+    QString iOFonoDaemonPath;
 };
 
 #endif // STROMA_H

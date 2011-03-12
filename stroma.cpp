@@ -3,7 +3,9 @@
 
 Stroma::Stroma(QWidget *parent) :
     QMainWindow(parent),
-    ui(new Ui::Stroma)
+    ui(new Ui::Stroma),
+
+    iOFonoDaemonPath("")
 {
     ui->setupUi(this);
 
@@ -15,4 +17,15 @@ Stroma::Stroma(QWidget *parent) :
 Stroma::~Stroma()
 {
     delete ui;
+}
+
+void Stroma::on_OFBrowse_clicked()
+{
+    QFileDialog *ofBrowser = new QFileDialog();
+
+    iOFonoDaemonPath = ofBrowser->getOpenFileName();
+
+    ui->OFExecPathInfo->setText(iOFonoDaemonPath);
+
+    ui->OutputSink->append("Using ofonod binary in path: " + iOFonoDaemonPath);
 }
