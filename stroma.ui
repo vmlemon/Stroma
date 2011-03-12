@@ -56,7 +56,7 @@
         </size>
        </property>
        <property name="currentIndex">
-        <number>7</number>
+        <number>6</number>
        </property>
        <widget class="QWidget" name="BBStateTab">
         <attribute name="title">
@@ -240,7 +240,7 @@
      <x>0</x>
      <y>0</y>
      <width>632</width>
-     <height>21</height>
+     <height>23</height>
     </rect>
    </property>
   </widget>
