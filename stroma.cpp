@@ -23,7 +23,9 @@ void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
     iOFonoProcess.setProcessChannelMode(QProcess::MergedChannels);
     iOFonoProcess.execute(aExecutablePath + " " + aArguments);
 
-    ui->OutputSink->append(iOFonoProcess.readAll());
+    QString processData(iOFonoProcess.readAll());
+    ui->OutputSink->append(processData);
+    qApp->processEvents();
 
 }
 
