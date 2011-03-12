@@ -30,7 +30,7 @@ private slots:
 private:
     Ui::Stroma *ui;
     QString iOFonoDaemonPath;
-    QProcess *iOFonoProcess;
+    QProcess iOFonoProcess;
 };
 
 #endif // STROMA_H

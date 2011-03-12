@@ -20,13 +20,15 @@ Stroma::~Stroma()
 }
 
 void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
-    iOFonoProcess->setProcessChannelMode(QProcess::MergedChannels);
-    iOFonoProcess->start(aExecutablePath + " " + aArguments);
+    iOFonoProcess.setProcessChannelMode(QProcess::MergedChannels);
+    iOFonoProcess.execute(aExecutablePath + " " + aArguments);
+
+    ui->OutputSink->append(iOFonoProcess.readAll());
 
 }
 
 void Stroma::StopOFInstance() {
-    iOFonoProcess->kill();
+    iOFonoProcess.kill();
 }
 
 void Stroma::on_OFBrowse_clicked()
