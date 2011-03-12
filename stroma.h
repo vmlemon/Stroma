@@ -5,6 +5,7 @@
 #include <QFileDialog>
 #include <QString>
 #include <QProcess>
+#include <QtDBus>
 
 namespace Ui {
     class Stroma;
