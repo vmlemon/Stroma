@@ -16,6 +16,7 @@ Stroma::Stroma(QWidget *parent) :
 
 Stroma::~Stroma()
 {
+    StopOFInstance();
     delete ui;
 }
 
