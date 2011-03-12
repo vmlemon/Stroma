@@ -5,8 +5,7 @@ Stroma::Stroma(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::Stroma),
 
-    iOFonoDaemonPath(""),
-    iOFonoProcess()
+    iOFonoDaemonPath("")
 {
     ui->setupUi(this);
 
@@ -21,12 +20,12 @@ Stroma::~Stroma()
 }
 
 void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
-    iOFonoProcess.execute(aExecutablePath, aArguments);
+    iOFonoProcess->start(aExecutablePath + " " + aArguments);
 
 }
 
 void Stroma::StopOFInstance() {
-    iOFonoProcess.kill();
+    iOFonoProcess->kill();
 }
 
 void Stroma::on_OFBrowse_clicked()
@@ -38,4 +37,16 @@ void Stroma::on_OFBrowse_clicked()
     ui->OFExecPathInfo->setText(iOFonoDaemonPath);
 
     ui->OutputSink->append("Using ofonod binary in path: " + iOFonoDaemonPath);
+}
+
+void Stroma::on_OFLaunchButton_clicked()
+{
+    ui->OutputSink->append("Attempting to start ofonod in Debugging Mode...");
+    StartOFInstance(iOFonoDaemonPath, "-dn");
+}
+
+void Stroma::on_OFStopButton_clicked()
+{
+    ui->OutputSink->append("Attempting to stop the running ofonod instance...");
+    StopOFInstance();
 }

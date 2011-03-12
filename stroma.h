@@ -23,10 +23,14 @@ public:
 private slots:
     void on_OFBrowse_clicked();
 
+    void on_OFLaunchButton_clicked();
+
+    void on_OFStopButton_clicked();
+
 private:
     Ui::Stroma *ui;
     QString iOFonoDaemonPath;
-    QProcess iOFonoProcess;
+    QProcess *iOFonoProcess;
 };
 
 #endif // STROMA_H
