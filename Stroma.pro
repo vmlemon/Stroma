@@ -10,8 +10,7 @@ TARGET = Stroma
 TEMPLATE = app
 
 
-SOURCES += main.cpp\
-        stroma.cpp
+SOURCES += main.cpp stroma.cpp
 
 HEADERS  += stroma.h
 
