@@ -5,7 +5,8 @@ Stroma::Stroma(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::Stroma),
 
-    iOFonoDaemonPath("")
+    iOFonoDaemonPath(""),
+    iOFonoProcess()
 {
     ui->setupUi(this);
 
@@ -17,6 +18,15 @@ Stroma::Stroma(QWidget *parent) :
 Stroma::~Stroma()
 {
     delete ui;
+}
+
+void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
+    iOFonoProcess.execute(aExecutablePath, aArguments);
+
+}
+
+void Stroma::StopOFInstance() {
+    iOFonoProcess.kill();
 }
 
 void Stroma::on_OFBrowse_clicked()

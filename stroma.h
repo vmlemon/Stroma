@@ -4,6 +4,7 @@
 #include <QMainWindow>
 #include <QFileDialog>
 #include <QString>
+#include <QProcess>
 
 namespace Ui {
     class Stroma;
@@ -16,6 +17,8 @@ class Stroma : public QMainWindow
 public:
     explicit Stroma(QWidget *parent = 0);
     ~Stroma();
+    void StartOFInstance(QString aExecutablePath, QString aArguments);
+    void StopOFInstance();
 
 private slots:
     void on_OFBrowse_clicked();
@@ -23,6 +26,7 @@ private slots:
 private:
     Ui::Stroma *ui;
     QString iOFonoDaemonPath;
+    QProcess iOFonoProcess;
 };
 
 #endif // STROMA_H
