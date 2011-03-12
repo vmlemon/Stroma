@@ -30,7 +30,9 @@ void Stroma::StartOFInstance(QString aExecutablePath, QString aArguments) {
 }
 
 void Stroma::StopOFInstance() {
-    iOFonoProcess.kill();
+    QProcess ofTerminator;
+
+    ofTerminator.startDetached("killall ofonod");
 }
 
 void Stroma::on_OFBrowse_clicked()
