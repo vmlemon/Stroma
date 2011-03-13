@@ -6,6 +6,7 @@
 #include <QString>
 #include <QProcess>
 #include <QtDBus>
+#include <QSettings>
 
 namespace Ui {
     class Stroma;
@@ -20,6 +21,10 @@ public:
     ~Stroma();
     void StartOFInstance(QString aExecutablePath, QString aArguments);
     void StopOFInstance();
+
+    QVariant ReadSetting(QString aUnifiedKey, QVariant aDefaultValue);
+    void WriteSetting(QString aSubsystem, QString aKeyName, QString aKeyValue);
+    void WriteSetting(QString aSubsystem, QString aKeyName, bool aKeyValue);
 
 private slots:
     void on_OFBrowse_clicked();

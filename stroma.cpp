@@ -1,6 +1,8 @@
 #include "stroma.h"
 #include "ui_stroma.h"
 
+QSettings iPersistentStore("Project Iris", "Stroma");
+
 Stroma::Stroma(QWidget *parent) :
     QMainWindow(parent),
     ui(new Ui::Stroma),
@@ -63,3 +65,26 @@ void Stroma::on_OFStopButton_clicked()
 void Stroma::appendText() {
     ui->OutputSink->append(iOFonoProcess->readAll());
 }
+
+QVariant Stroma::ReadSetting(QString aUnifiedKey, QVariant aDefaultValue) {
+    return iPersistentStore.value(aUnifiedKey, aDefaultValue);
+
+    qDebug() << "Read: " << iPersistentStore.value(aUnifiedKey, "").toString();
+}
+
+void Stroma::WriteSetting(QString aSubsystem, QString aKeyName, QString aKeyValue) {
+    QString unifiedKey = aSubsystem + "/" + aKeyName;
+    iPersistentStore.setValue(unifiedKey, aKeyValue);
+
+    qDebug() << "Stored: " << iPersistentStore.applicationName() << unifiedKey + ", " + aKeyValue;
+}
+
+/* Overload WriteSetting() to support storage of boolean values */
+
+void Stroma::WriteSetting(QString aSubsystem, QString aKeyName, bool aKeyValue) {
+    QString unifiedKey = aSubsystem + "/" + aKeyName;
+    iPersistentStore.setValue(unifiedKey, aKeyValue);
+
+    qDebug() << "Stored: " << iPersistentStore.applicationName() << unifiedKey + ", " + QString::number(aKeyValue);
+}
+
