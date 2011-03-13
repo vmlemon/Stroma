@@ -20,6 +20,16 @@ Stroma::Stroma(QWidget *parent) :
     connect(iOFonoProcess, SIGNAL(readyReadStandardError()), this, SLOT (appendText()));
     connect(iOFonoProcess, SIGNAL(readyReadStandardOutput()), this, SLOT(appendText()));
 
+    iOFonoDaemonPath = ReadSetting("OFono/Path", "").toString();
+    ui->OFExecPathInfo->setText(iOFonoDaemonPath);
+
+    if (ui->OFExecPathInfo->text().length() == 0) {
+        ui->OutputSink->append("The default ofonod path has not been configured.");
+    }
+
+    else {
+        ui->OutputSink->append("Using ofonod binary in path: " + iOFonoDaemonPath);
+    }
 }
 
 Stroma::~Stroma()
@@ -48,6 +58,8 @@ void Stroma::on_OFBrowse_clicked()
     ui->OFExecPathInfo->setText(iOFonoDaemonPath);
 
     ui->OutputSink->append("Using ofonod binary in path: " + iOFonoDaemonPath);
+
+    WriteSetting("OFono", "Path", iOFonoDaemonPath);
 }
 
 void Stroma::on_OFLaunchButton_clicked()
@@ -88,3 +100,9 @@ void Stroma::WriteSetting(QString aSubsystem, QString aKeyName, bool aKeyValue) 
     qDebug() << "Stored: " << iPersistentStore.applicationName() << unifiedKey + ", " + QString::number(aKeyValue);
 }
 
+
+void Stroma::on_OFExecPathInfo_textEdited(QString )
+{
+    iOFonoDaemonPath = ui->OFExecPathInfo->text();
+    WriteSetting("OFono", "Path", iOFonoDaemonPath);
+}

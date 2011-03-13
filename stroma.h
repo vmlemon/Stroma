@@ -35,6 +35,8 @@ private slots:
 
     void appendText();
 
+    void on_OFExecPathInfo_textEdited(QString );
+
 private:
     Ui::Stroma *ui;
     QString iOFonoDaemonPath;
