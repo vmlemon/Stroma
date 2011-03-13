@@ -15,3 +15,7 @@ SOURCES += main.cpp stroma.cpp
 HEADERS  += stroma.h
 
 FORMS    += stroma.ui
+
+#OFono-specific headers
+
+INCLUDEPATH += /usr/local/include/ofono
